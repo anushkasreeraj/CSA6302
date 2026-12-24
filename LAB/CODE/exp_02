@@ -1,0 +1,22 @@
+fixed = {
+    "webserver": (2, 4, 60),
+    "ssh": (9, 6, 0),
+    "database": (15, 4, 0)
+}
+
+assets = [
+    ("lab-web1", "webserver", "2.4.49", 3),
+    ("lab-adm", "ssh", "9.7.0", 2),
+    ("lab-db", "database", "14.1.0", 5)
+]
+
+found = []
+
+for host, sw, ver, crit in assets:
+    if tuple(map(int, ver.split("."))) < fixed[sw]:
+        found.append((crit, host, sw, ver))
+    else:
+        print(f"OK {host:<9}{sw} {ver}")
+
+for crit, host, sw, ver in sorted(found, reverse=True):
+    print(f"EXPOSED {host:<9}{sw} {ver} criticality={crit}")
