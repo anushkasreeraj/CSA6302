@@ -1,0 +1,19 @@
+K = {
+    "Banking": ["swift", "atm", "card"],
+    "Healthcare": ["patient", "hospital"],
+    "Energy": ["scada", "grid"],
+    "Retail": ["pos", "checkout"]
+}
+
+reports = [
+    "Malware skims card data at ATM terminals",
+    "Ransomware locks hospital patient records",
+    "Intrusion targets SCADA systems on the power grid",
+    "Phishing mail sent to all staff"
+]
+
+for r in reports:
+    words = r.lower().split()
+    score = {i: sum(w in words for w in k) for i, k in K.items()}
+    best = max(score, key=score.get)
+    print(f"{best if score[best] else 'General':<11}| {r}")
