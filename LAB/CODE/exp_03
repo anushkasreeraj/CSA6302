@@ -1,0 +1,11 @@
+policies = [(&quot;Password&quot;, &quot;IT Head&quot;, True, 6), (&quot;Backup&quot;, &quot;&quot;, True, 8),
+(&quot;Incident Response&quot;, &quot;CISO&quot;, False, 3), (&quot;Acceptable Use&quot;, &quot;HR&quot;, True, 20)]
+ok = 0
+for name, owner, approved, months in policies:
+gaps = []
+if not owner: gaps.append(&quot;no owner&quot;)
+if not approved: gaps.append(&quot;not approved&quot;)
+if months &gt; 12: gaps.append(&quot;review overdue&quot;)
+ok += not gaps
+print(f&quot;{name:&lt;18}{&#39;COMPLIANT&#39; if not gaps else &#39;, &#39;.join(gaps)}&quot;)
+print(f&quot;Governance score: {ok / len(policies):.0%}&quot;)
