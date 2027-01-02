@@ -1,0 +1,30 @@
+L = {
+    "Strategic": (
+        ["trend", "budget", "geopolitical", "risk"],
+        "Executives"
+    ),
+    "Operational": (
+        ["campaign", "actor", "planning", "target"],
+        "SOC managers"
+    ),
+    "Tactical": (
+        ["hash", "ip", "domain", "block"],
+        "Analysts"
+    )
+}
+
+items = [
+    "Ransomware risk trend will affect next year budget",
+    "Actor is planning a campaign against universities",
+    "Block this ip and file hash immediately"
+]
+
+for s in items:
+    w = s.lower().split()
+
+    level = max(
+        L,
+        key=lambda k: sum(x in w for x in L[k][0])
+    )
+
+    print(f"{level:<12}{L[level][1]:<13}| {s}")
