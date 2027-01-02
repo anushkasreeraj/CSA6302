@@ -1,0 +1,26 @@
+import hashlib
+import secrets
+
+def xor(data, key, nonce):
+    stream = b""
+    i = 0
+
+    while len(stream) < len(data):
+        stream += hashlib.sha256(
+            key + nonce + bytes([i])
+        ).digest()
+        i += 1
+
+    return bytes(a ^ b for a, b in zip(data, stream))
+
+
+msg = b"salary=50000;user=student"
+
+key = secrets.token_bytes(32)
+nonce = secrets.token_bytes(12)
+
+wire = xor(msg, key, nonce)
+
+print("Without VPN, observer sees:", msg.decode())
+print("With VPN, observer sees :", wire.hex())
+print("Receiver decrypts :", xor(wire, key, nonce).decode())
